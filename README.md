@@ -17,7 +17,7 @@ skills/
 
 | ID | Description |
 | --- | --- |
-| [`skill-log-work`](skills/skill-log-work/SKILL.md) | Log what you worked on, why, and how to verify it. |
+| [`skill-log-work`](skills/skill-log-work/SKILL.md) | Daily work log — appends what was done today, why, and how to verify it. |
 
 ## Usage
 
