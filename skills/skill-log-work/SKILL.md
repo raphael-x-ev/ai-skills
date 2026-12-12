@@ -1,6 +1,6 @@
 ---
 name: Log Work
-description: Keep a daily work log in the work-log repo. Creates or updates today's dated file with frontmatter, appends a timestamped entry of what was done (changes, decisions, verification), and refreshes the index. Entries are private unless tagged public.
+description: Keep a daily work log in the work-log repo. Drafts the entry in chat for approval first, then creates or updates today's dated file with frontmatter, refreshes the index, and commits. Entries are private unless tagged public.
 ---
 
 # Log Work
@@ -42,9 +42,17 @@ work-log/
    - `git diff --stat` and `git diff` — what changed.
    - `git log --oneline -10` — recent commits.
    - Commands run, errors hit, and the fix that worked.
-2. **Resolve today's file** — `<work-log>/$(date +%F).md`. Create it if missing,
-   starting with this frontmatter (fill in `title` and `tags`; `public: false`
-   unless the user says to publish):
+2. **Draft the entry in the chat first — do not write files yet.** Produce the
+   exact markdown you intend to append: the frontmatter (if the day file is
+   new), the `## HH:MM — <title>` heading, and the Summary / Changes /
+   Decisions / Verification / Follow-ups sections. Also show the proposed
+   `index.md` line.
+3. **Wait for approval.** Stop and ask the user to confirm or request edits.
+   Only continue when they approve. If they ask for changes, revise the draft
+   and show it again — still without writing.
+4. **After approval, resolve today's file** — `<work-log>/$(date +%F).md`.
+   Create it if missing, starting with this frontmatter (`public: false` unless
+   the user says to publish):
 
    ```yaml
    ---
@@ -57,24 +65,26 @@ work-log/
    # Work log — YYYY-MM-DD
    ```
 
-3. **Append a new entry** using `references/entry-template.md`. Prepend the
-   section so the day's newest work sits at the top.
-4. **Refresh `index.md`** — add or update the day's line, newest first:
+5. **Append the approved entry** using `references/entry-template.md`. Prepend
+   the section so the day's newest work sits at the top.
+6. **Refresh `index.md`** — add or update the day's line, newest first:
 
    ```markdown
    - 2026-12-12 — <title> `private`
    ```
 
    Mark `public` or `private` from the file's `public` field.
-5. **Verify accuracy** — re-check each claim against the diff; delete
+7. **Verify accuracy** — re-check each claim against the diff; delete
    speculation and anything you did not observe.
-6. **Commit and push** the work-log repo: `git add -A && git commit -m
-   "log: YYYY-MM-DD <title>" && git push`. Do this only after confirming the
-   entry is accurate.
-7. **Report back** with the file path and a one-line summary.
+8. **Commit and push** the work-log repo: `git add -A && git commit -m
+   "log: YYYY-MM-DD <title>" && git push`. Do this only after the entry is
+   approved and verified.
+9. **Report back** with the file path and a one-line summary.
 
 ## Rules
 
+- **Draft first, write second.** Always show the entry in chat and get explicit
+  approval before touching the work-log repo. Never write or commit unprompted.
 - Date and time every entry; never backdate work you didn't do.
 - Group by outcome, not by command. "Added auth middleware" beats "ran 12 edits".
 - Include at least one **how to verify** step (test, build, command, or manual
