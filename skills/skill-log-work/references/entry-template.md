@@ -1,6 +1,19 @@
 # Work log entry template
 
-Append this section to today's file (`work-log/YYYY-MM-DD.md`), newest on top.
+The day file is created with this frontmatter:
+
+```markdown
+---
+date: YYYY-MM-DD
+title: <headline for the day>
+tags: [tag1, tag2]
+public: false
+---
+
+# Work log — YYYY-MM-DD
+```
+
+Then append each work batch as a new section, newest on top:
 
 ```markdown
 ## HH:MM — <short title>
@@ -23,12 +36,33 @@ Append this section to today's file (`work-log/YYYY-MM-DD.md`), newest on top.
 - [ ] Open item or next step (omit if none).
 ```
 
-A complete day file looks like:
+A complete day file:
 
 ```markdown
+---
+date: 2026-12-12
+title: Stand up the work-log repo and daily skill
+tags: [opencode, tooling]
+public: false
+---
+
 # Work log — 2026-12-12
 
-## 15:40 — Wire up projects page
+## 16:05 — Private work-log repo + skill update
+
+**Summary:** Created the private `work-log` repo and taught `skill-log-work`
+to write frontmatter, create the day file, and refresh the index.
+
+**Changes:**
+- `README.md` — documented layout, frontmatter, and publish flow.
+- `index.md` — table of contents, newest first.
+- `skills/skill-log-work/SKILL.md` (ai-skills) — new storage + workflow.
+
+**Verification:**
+- `gh repo view raphael-x-ev/work-log` — private repo exists.
+- Invoke `skill-log-work`; confirm today's file and a new index line.
+
+## 09:12 — Wire up projects page
 
 **Summary:** Added a `/projects` route backed by typed data.
 
@@ -38,14 +72,4 @@ A complete day file looks like:
 
 **Verification:**
 - `npm run build` — `/projects` prerendered as static.
-
-## 09:12 — Fix header spacing
-
-**Summary:** Header links no longer wrap on narrow screens.
-
-**Changes:**
-- `components/layout/header.tsx` — tightened gap and padding.
-
-**Verification:**
-- Manual: resize to 320px wide; nav stays on one line.
 ```

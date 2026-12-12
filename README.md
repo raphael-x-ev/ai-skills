@@ -2,6 +2,9 @@
 
 A collection of [OpenCode](https://opencode.ai) skills I use across projects.
 
+Work logs written by `skill-log-work` live in a separate private repo,
+[`work-log`](https://github.com/raphael-x-ev/work-log), not in this repo.
+
 Each skill lives in its own directory with a `SKILL.md` entry point, following the
 OpenCode skill convention:
 
