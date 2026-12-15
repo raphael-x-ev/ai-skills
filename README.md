@@ -20,6 +20,8 @@ skills/
 
 | ID | Description |
 | --- | --- |
+| [`ship-and-log`](skills/ship-and-log/SKILL.md) | Runs `push-pr-sync` then `skill-log-work` in order — PR first, log second. |
+| [`push-pr-sync`](skills/push-pr-sync/SKILL.md) | Stage, commit, push, open a PR, and sync skill updates to this repo. |
 | [`skill-log-work`](skills/skill-log-work/SKILL.md) | Daily work log — appends what was done today, why, and how to verify it. |
 
 ## Usage
